@@ -1,26 +1,11 @@
 <template>
-  <div id="app">
-    <h1>Learn Support Dashboard</h1>
-    <ContentCard v-for="c in contents" :key="c.id" :content="c" />
-  </div>
+  <router-view></router-view>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
-import axios from './axios'
-import ContentCard from './components/ContentCard.vue'
-
-const contents = ref([])
-
-onMounted(async () => {
-  const res = await axios.get('/api/content/')
-  contents.value = res.data
-})
+// No additional script needed for now
 </script>
 
 <style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  padding: 2rem;
-}
+/* Global styles can go here */
 </style>

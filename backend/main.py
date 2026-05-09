@@ -1,8 +1,13 @@
 from fastapi import FastAPI
-from .api import user, content, assessment
+from .api import assessment, content
 
-app = FastAPI(title="Learn Support API")
+app = FastAPI(title="Learning Support API")
 
-app.include_router(user.router, prefix="/api/user", tags=["user"])
-app.include_router(content.router, prefix="/api/content", tags=["content"])
-app.include_router(assessment.router, prefix="/api/assessment", tags=["assessment"])
+# Include routers
+app.include_router(assessment.router, prefix="/assessment", tags=["assessment"])
+app.include_router(content.router, prefix="/content", tags=["content"])
+
+# Root endpoint
+@app.get("/")
+async def root():
+    return {"message": "Welcome to the Learning Support API"}

@@ -1,9 +1,10 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from ..models.student import Student
+from ..services.assessment_service import assess_student
 
 router = APIRouter()
 
-@router.get("/", response_model=list[Student])
-async def list_students():
-    # Dummy data
-    return [Student(id=1, name="Alice", grade=1, level="Beginner")]
+@router.post("/diagnose")
+async def diagnose(student: Student):
+    level = assess_student(student.answers)
+    return {"student_id": student.id, "predicted_level": level}

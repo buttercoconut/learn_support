@@ -1,8 +1,10 @@
-from ..models.student import Student
-
-# Simple diagnostic algorithm: map grade to level
-
-def assess_student(student: Student) -> dict:
-    # Dummy logic: if grade > 3 -> Advanced else Beginner
-    level = "Advanced" if student.grade > 3 else "Beginner"
+def assess_student(student):
+    # simple heuristic: average score
+    avg = sum(student.answers) / len(student.answers) if student.answers else 0
+    if avg >= 8:
+        level = "Advanced"
+    elif avg >= 5:
+        level = "Intermediate"
+    else:
+        level = "Beginner"
     return {"student_id": student.id, "predicted_level": level}

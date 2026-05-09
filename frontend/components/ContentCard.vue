@@ -1,31 +1,49 @@
 <template>
   <div class="content-card">
+    <img :src="content.image" alt="content title" class="content-image" />
     <h3>{{ content.title }}</h3>
     <p>{{ content.description }}</p>
-    <button @click="openDetail">View</button>
+    <button @click="openContent">Start</button>
   </div>
 </template>
 
 <script setup>
-import { defineProps } from 'vue'
+import { ref, onMounted } from 'vue'
+import axios from '../axios'
+
 const props = defineProps({
-  content: {
-    type: Object,
-    required: true
-  }
+  contentId: { type: Number, required: true }
 })
 
-function openDetail() {
-  // placeholder for navigation
-  console.log('Open', props.content.id)
+const content = ref({ title: '', description: '', image: '' })
+
+const fetchContent = async () => {
+  try {
+    const response = await axios.get(`/content/${props.contentId}`)
+    content.value = response.data
+  } catch (error) {
+    console.error('Error fetching content:', error)
+  }
 }
+
+const openContent = () => {
+  // Navigate to content page or open modal
+  console.log('Open content', content.value.id)
+}
+
+onMounted(fetchContent)
 </script>
 
 <style scoped>
 .content-card {
   border: 1px solid #ccc;
-  padding: 1rem;
+  padding: 16px;
   border-radius: 8px;
-  margin: 0.5rem;
+  text-align: center;
+}
+.content-image {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
 }
 </style>

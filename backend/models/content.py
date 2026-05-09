@@ -4,4 +4,4 @@ class Content(BaseModel):
     id: int
     title: str
     description: str
-    level: str
+    image: str
